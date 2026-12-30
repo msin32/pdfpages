@@ -288,7 +288,7 @@
 %                     E.g.: |pages=-| will insert \emph{all} pages
 %                     of the document, and |pages=last-1| will insert
 %                     all pages in reverse order.
-%                     \par\df{pages=1}
+%                     \par\df{pages=-}
 %        \item[nup]   Puts multiple logical pages onto each sheet
 %                     of paper. The syntax of this option is:
 %                     |nup=|\meta{xnup}|x|\meta{ynup}. Where
@@ -903,7 +903,7 @@
 %    is used to specify which pages should be inserted.
 %    The \meta{page spec} specifier accepts the same values as
 %    the |pages| option. If no \meta{page spec} specifier is given,
-%    only the first page will be inserted.
+%    all pages of the document will be inserted.
 %
 %    \paragraph{Examples:}
 %    To create a kind of summary of three \PDF\ documents, it might
@@ -912,7 +912,7 @@
 %
 %    \begin{quote}
 %    |\includepdfmerge[nup=1x3, landscape, linktodoc]|\\
-%    |                {doc1.pdf, doc2.pdf, doc3.pdf}|
+%    |                {doc1.pdf, 1, doc2.pdf, 1, doc3.pdf, 1}|
 %    \end{quote}
 %
 %    \noindent
@@ -1445,7 +1445,7 @@
 %    \subsection{Commands}
 %    Declare macro names and define default values.
 %    \begin{macrocode}
-\newcommand*{\AM@pagestemp}{1}
+\newcommand*{\AM@pagestemp}{-}
 \newcommand*{\AM@pagecommand}{\thispagestyle{empty}}
 \newcommand*{\AM@pagecommandstar}{}
 \newcommand*{\AM@lscape@rot}{0}
@@ -1609,7 +1609,7 @@
     }%
     \foo
     \expandafter\ifx\expandafter\\\AM@pagestemp\\
-      \def\AM@pagestemp{1}%
+      \def\AM@pagestemp{-}%
     \fi
   \fi
 %    \end{macrocode}
