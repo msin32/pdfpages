@@ -151,6 +151,7 @@ function sanitize_filenames(content)
    -- pattern matching paths like: C:/foo/bar/xox.fd or /foo/bar/xox.sty
    local path_pattern = '%w?:?/[^ %<%>]*/([^/%(%)]*%.%w*)'
    for line in string.gmatch(content, '([^\n]*)\n') do
+      local line = line
       -- ignore ./ at beginning of filenames
       line = string.gsub(line, '%(%.%/', '()')
       -- ignore path of files
@@ -167,6 +168,7 @@ end
 function sanitize_ids(content)
    local new_content = ''
    for line in string.gmatch(content, '([^\n]*)\n') do
+      local line = line
       line = string.gsub(line, 'id=%d+', 'id=··')
       new_content = new_content .. line .. '\n'
    end
@@ -197,6 +199,7 @@ function sanitize_registers(content)
       XeTeXcharclass = true,
    }
    for line in string.gmatch(content, '([^\n]*)\n') do
+      local line = line
       str, reg = string.match(line, '^(\\[^%]]+=\\(%a+))%d+$')
       if registers[reg] then
          line = str .. '··'
@@ -213,6 +216,7 @@ function sanitize_openin_openout(content)
       openout = true,
    }
    for line in string.gmatch(content, '([^\n]*)\n') do
+      local line = line
       cmd, filename = string.match(line, '^\\(%a+)%d+ = (.*)')
       if commands[cmd] then
          line = '\\' .. cmd .. '·· = ' .. filename
@@ -230,6 +234,7 @@ function sanitize_date(content)
    -- /NS (data:,3E4D8F46-153A-6A28-D76-25BD3D5EC790)
    local namespace_format = '%(data:[^)]*%)'
    for line in string.gmatch(content, '([^\n]*)\n') do
+      local line = line
       line = string.gsub(line,
                          '/CreationDate ' .. date_format,
                          '/CreationDate ()')

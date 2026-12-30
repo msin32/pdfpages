@@ -51,7 +51,7 @@ sty: $(TDS-STY-FILES)
 tds: $(TDS-ZIP-FILE)
 
 pdfpages.ins: pdfpages.dtx
-	echo '\\input{docstrip}\\askforoverwritefalse\\generate{\\file{pdfpages.ins}{\\from{pdfpages.dtx}{installer}}}\\endbatchfile' > pdfpages.installer
+	printf '%s\n' '\input{docstrip}\askforoverwritefalse\generate{\file{pdfpages.ins}{\from{pdfpages.dtx}{installer}}}\endbatchfile' > pdfpages.installer
 	latex pdfpages.installer
 	rm pdfpages.installer
 
